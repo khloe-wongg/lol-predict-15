@@ -237,7 +237,7 @@ The confusion matrix below shows how accurate our final model was.
 
 ```html
 <iframe
-  src="assets/confusion_matrix.html"
+  src="assets/confusion_matrix2.html"
   width="800"
   height="600"
   frameborder="0"
