@@ -44,48 +44,44 @@ We also noticed that the `’datacompleteness’` column indicated whether or no
 
 This table below shows the first five rows of the cleaned DataFrame.
 
-\|    \| gameid           \| side   \|   result \|   goldat15 \|   csat15 \|   xpat15 \|   golddiffat15 \|   csdiffat15 \|   xpdiffat15 \|   killsat15 \|   deathsat15 \|   assistsat15 \|   firstdragon \|  
-\|---:\|:-----------------\|:-------\|---------:\|-----------:\|---------:\|---------:\|---------------:\|-------------:\|-------------:\|------------:\|-------------:\|--------------:\|--------------:\|  
-\| 46 \| LOLTMNT05\_171038 \| Blue   \|        0 \|      29607 \|      482 \|    32613 \|           1107 \|          \-14 \|          654 \|          12 \|           13 \|            11 \|             1 \|  
-\| 47 \| LOLTMNT05\_171038 \| Red    \|        1 \|      28500 \|      496 \|    31959 \|          \-1107 \|           14 \|         \-654 \|          13 \|           12 \|            11 \|             0 \|  
-\| 58 \| LOLTMNT05\_172024 \| Blue   \|        1 \|      24401 \|      555 \|    32478 \|          \-1260 \|           33 \|        \-1997 \|           2 \|            6 \|             2 \|             0 \|  
-\| 59 \| LOLTMNT05\_172024 \| Red    \|        0 \|      25661 \|      522 \|    34475 \|           1260 \|          \-33 \|         1997 \|           6 \|            2 \|             6 \|             1 \|  
-\| 70 \| LOLTMNT05\_171043 \| Blue   \|        0 \|      26963 \|      518 \|    33030 \|           \-223 \|          \-16 \|         \-377 \|           6 \|            9 \|             8 \|             0 \|
+|    | gameid           | side   |   result |   goldat15 |   csat15 |   xpat15 |   golddiffat15 |   csdiffat15 |   xpdiffat15 |   killsat15 |   deathsat15 |   assistsat15 |   firstdragon |
+|---:|:-----------------|:-------|---------:|-----------:|---------:|---------:|---------------:|-------------:|-------------:|------------:|-------------:|--------------:|--------------:|
+| 46 | LOLTMNT05_171038 | Blue   |        0 |      29607 |      482 |    32613 |           1107 |          -14 |          654 |          12 |           13 |            11 |             1 |
+| 47 | LOLTMNT05_171038 | Red    |        1 |      28500 |      496 |    31959 |          -1107 |           14 |         -654 |          13 |           12 |            11 |             0 |
+| 58 | LOLTMNT05_172024 | Blue   |        1 |      24401 |      555 |    32478 |          -1260 |           33 |        -1997 |           2 |            6 |             2 |             0 |
+| 59 | LOLTMNT05_172024 | Red    |        0 |      25661 |      522 |    34475 |           1260 |          -33 |         1997 |           6 |            2 |             6 |             1 |
+| 70 | LOLTMNT05_171043 | Blue   |        0 |      26963 |      518 |    33030 |           -223 |          -16 |         -377 |           6 |            9 |             8 |             0 |
 
 ### Univariate Analysis
 
 The plot below shows the distribution of gold amongst teams fifteen minutes into the game. It follows an approximately bell-shaped curve with a right skew with the mean around 25.9k to 26.7k gold. The distribution also shows a couple of extremely high-gold outliers.
 
-```html
 <iframe
   src="assets/hist_goldat15.html"
   width="800"
   height="600"
   frameborder="0"
 ></iframe>
-```
 
 ### Bivariate Analysis
 
 We saw previously the distribution of gold amongst all teams get around 25.9k to 26.2k gold at the fifteen minute mark, regardless of the result. We can infer that winning teams should on average obtain more gold than losing teams, as gaining a gold advantage allows teams to have more items than the opposing team, making them stronger and therefore have an easier time winning the game. Combining the result of the overall match as well as the gold obtained at fifteen minutes, we can split them into two overlapping distributions to visualize the difference in distributions. This plot below now shows the distribution of gold between winning teams and losing teams. We see that our prediction that teams that win get more gold on average compared to teams that lost is correct as the difference in the means is about 1.7k gold. Both distributions still follow a bell-shaped distribution, slightly skewed to the right.
 
-```html
 <iframe
   src="assets/hist_goldat15_winloss.html"
   width="800"
   height="600"
   frameborder="0"
 ></iframe>
-```
 
 ### Interesting Aggregates
 
 Below is a pivot table showing the average for each column for teams that won compared to teams that lost for some stats at fifteen minutes after game time. We expect for teams that win to have higher averages and the resulting pivot table confirms this. Kills and assists are roughly 50% higher for winning teams, and gold is only about 6% higher than losing teams. These results enable us to better predict the result of each team based on stats since teams that lose will most likely have lower stats compared to the teams that have higher stats.
 
-\|   result \|   assistsat15 \|   csat15 \|   goldat15 \|   killsat15 \|   xpat15 \|
-\|---------:\|--------------:\|---------:\|-----------:\|------------:\|---------:\|  
-\|        0 (Lose)\|       6.2121  \|  536.705 \|    25814.1 \|     4.03344 \|  32016.5 \|  
-\|        1 (Win)\|       9.33754 \|  559.213 \|    27544.6 \|     6.07897 \|  33386.3 \|
+|   result |   assistsat15 |   csat15 |   goldat15 |   killsat15 |   xpat15 |
+|---------:|--------------:|---------:|-----------:|------------:|---------:|
+|        0 |       6.21418 |  536.676 |    25813.8 |     4.03462 |  32016.3 |
+|        1 |       9.34145 |  559.219 |    27546.4 |     6.08197 |  33387.4 |
 
 # Assessment of Missingness
 
@@ -107,14 +103,12 @@ Our test statistic will be the total variation distance for the `’side’` col
 
 The graph below shows the empirical distribution of the TVDs for `’side’`.
 
-```html
 <iframe
   src="assets/perm_test_side.html"
   width="800"
   height="600"
   frameborder="0"
 ></iframe>
-```
 
 As we can see, the observed TVD has a value of `0` and a p-value of `1` which is not below the cutoff value. Thus, we fail to reject the null and this suggests that the missingness of `’goldat15’`may not depend on `’side’`. The reason why we see the integer values of `0` and `1` is because `’side’` is missing as a pair, so the blue counts and the red counts are always equal.
 
@@ -126,28 +120,26 @@ Now we use the same tests and test statistics but with the `’league’` column
 
 Our test statistic will be the total variation distance, or TVD for the `‘league’` column.
 
-```html
 <iframe
   src="assets/perm_test_league.html"
   width="800"
   height="600"
   frameborder="0"
 ></iframe>
-```
 
 With an observed TVD of `0.9347` and the p-value is `0`**,** we reject the null hypothesis at the p \= `0.05` significance level, which may suggest that the missingness of `’goldat15’` is missing at random (MAR) with respect to the `’league’` column.
 
-Below is a table showing various stats and aggregates showing which leagues had the most missing values for `’goldat15’`:  
-\| league   \|       mean \|   sum \|   count \|  
-\|:---------\|-----------:\|------:\|--------:\|  
-\| DCup     \| 1          \|     6 \|       6 \|  
-\| WLRQ     \| 1          \|    12 \|      12 \|  
-\| DCGI     \| 0.450704   \|    64 \|     142 \|  
-\| LPL      \| 0.195846   \|   264 \|    1348 \|  
-\| LEC      \| 0.00261097 \|     2 \|     766 \|  
-\| CBLOL    \| 0          \|     0 \|     598 \|  
-\| CD       \| 0          \|     0 \|     516 \|  
-\| CCWS     \| 0          \|     0 \|      80 \|
+Below is a table showing various stats and aggregates showing which leagues had the most missing values for `’goldat15’`:
+| league   |       mean |   sum |   count |
+|:---------|-----------:|------:|--------:|
+| DCup     | 1          |     6 |       6 |
+| WLRQ     | 1          |    12 |      12 |
+| DCGI     | 0.450704   |    64 |     142 |
+| LPL      | 0.195846   |   264 |    1348 |
+| LEC      | 0.00261097 |     2 |     766 |
+| CBLOL    | 0          |     0 |     598 |
+| CD       | 0          |     0 |     516 |
+| CCWS     | 0          |     0 |      80 |
 
 # Hypothesis Testing
 
@@ -163,14 +155,12 @@ Our significance level will be 5% or *p* \= `0.05`.
 
 Below are the results of our permutation test in a histogram:
 
-```html
 <iframe
   src="assets/perm_test_first_drake_killsat15.html"
   width="800"
   height="600"
   frameborder="0"
 ></iframe>
-```
 
 With 10,000 permutations, the p-value is below 0.0001, so we **reject** the null hypothesis. which may suggest that there is a difference in the average of kills for winning teams that get the first drake at fifteen minutes compared to the teams that win that don’t. This may suggest that those who took the first drake will have more kills at fifteen minutes but importantly, this doesn’t show that taking it will result in more kills, but the teams that are ahead in kills may be more likely to perform the objective. 
 
@@ -235,14 +225,12 @@ On the same train/test split, accuracy rose from **70.3%** for the baseline to *
 
 The confusion matrix below shows how accurate our final model was.
 
-```html
 <iframe
   src="assets/confusion_matrix2.html"
   width="800"
   height="600"
   frameborder="0"
 ></iframe>
-```
 
 # Fairness Analysis
 
